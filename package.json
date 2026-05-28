@@ -1,0 +1,59 @@
+{
+  "name": "shengjian-input",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "声见输入法：用豆包语音识别和 DeepSeek 整理文本的 macOS 语音输入工具。",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "start": "npm run build && node scripts/start-electron.mjs",
+    "install-config": "node scripts/install-config.mjs",
+    "build-icon": "node scripts/build-icon.mjs",
+    "pack:local": "npm run build && npm run build-icon && node scripts/package-mac-local.mjs",
+    "dmg:local": "npm run pack:local && node scripts/create-dmg.mjs",
+    "pack:mac": "npm run build && electron-builder --mac --dir",
+    "dist:mac": "npm run build && electron-builder --mac dmg",
+    "dev": "concurrently -k \"npm:watch\" \"wait-on dist/main/main.js dist/renderer/index.html && electron .\"",
+    "watch": "tsc -w",
+    "build": "tsc && node scripts/copy-assets.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "electron-store": "^9.0.0"
+  },
+  "build": {
+    "appId": "com.flychen.shengjianinput",
+    "productName": "声见输入法",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "assets/AppIcon.icns",
+      "target": [
+        "dmg",
+        "dir"
+      ],
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "artifactName": "ShengJianInput-${version}-${arch}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "concurrently": "^9.1.2",
+    "electron": "^30.5.1",
+    "electron-builder": "^26.8.1",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.9",
+    "wait-on": "^7.2.0"
+  }
+}

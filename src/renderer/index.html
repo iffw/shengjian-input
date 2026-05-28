@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>声见输入法</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>声见输入法</h1>
+        </div>
+        <button id="settingsButton" class="icon-button" title="设置">⚙</button>
+      </header>
+
+      <section class="control-panel">
+        <div class="mode-tabs" role="tablist" aria-label="整理模式">
+          <button class="mode-tab active" data-mode="light">轻度整理</button>
+          <button class="mode-tab" data-mode="formal">正式表达</button>
+          <button class="mode-tab" data-mode="raw">原文转写</button>
+        </div>
+
+        <button id="recordButton" class="record-button">
+          <span id="recordIcon"></span>
+          <span id="recordText">开始录音</span>
+        </button>
+
+        <div class="status-row">
+          <span id="statusDot"></span>
+          <span id="statusText">准备就绪。也可以按 Command/Ctrl + Shift + Space。</span>
+        </div>
+
+      </section>
+
+      <section class="results">
+        <div class="result-block">
+          <div class="result-header">
+            <h2>整理结果</h2>
+            <button id="copyCleaned" class="secondary-button">复制</button>
+          </div>
+          <textarea id="cleanedText" placeholder="整理后的文字会显示在这里"></textarea>
+        </div>
+
+        <div class="result-block">
+          <div class="result-header">
+            <h2>原始转写</h2>
+            <button id="copyTranscript" class="secondary-button">复制</button>
+          </div>
+          <textarea id="transcriptText" placeholder="语音识别原文会显示在这里"></textarea>
+        </div>
+      </section>
+    </main>
+
+    <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="模型配置">
+      <section id="settingsPanel" class="settings-panel">
+        <div class="settings-header">
+          <div>
+            <h2>模型配置</h2>
+            <p>每个人使用自己的 API Key，配置只保存在本机。</p>
+          </div>
+          <button id="closeSettings" class="secondary-button">关闭</button>
+        </div>
+
+        <div class="settings-grid">
+          <label>
+            <span>DeepSeek API Key</span>
+            <input id="deepSeekApiKey" type="password" autocomplete="off" placeholder="sk-..." />
+          </label>
+          <label>
+            <span>DeepSeek 模型</span>
+            <input id="deepSeekModel" type="text" value="deepseek-v4-flash" />
+          </label>
+          <label>
+            <span>豆包语音识别 API Key</span>
+            <input id="doubaoApiKey" type="password" autocomplete="off" placeholder="火山引擎 API Key" />
+          </label>
+          <label>
+            <span>豆包 Resource ID</span>
+            <input id="doubaoResourceId" type="text" value="volc.bigasr.auc_turbo" />
+          </label>
+          <label>
+            <span>录音快捷键</span>
+            <input id="shortcut" type="text" value="CommandOrControl+Shift+Space" />
+          </label>
+        </div>
+
+        <div class="settings-actions">
+          <button id="saveSettings" class="primary-button">保存配置</button>
+          <span id="settingsStatus"></span>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>

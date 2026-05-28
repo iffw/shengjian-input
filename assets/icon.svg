@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="140" x2="900" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffc84f"/>
+      <stop offset="0.48" stop-color="#ff6332"/>
+      <stop offset="1" stop-color="#f72d68"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#8f2a18" flood-opacity="0.18"/>
+    </filter>
+    <filter id="innerSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#c96a22" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect x="72" y="60" width="880" height="880" rx="190" fill="url(#bg)" filter="url(#softShadow)"/>
+  <path
+    d="M693 291c-47-54-118-88-197-88-159 0-288 129-288 288s129 288 288 288c66 0 127-22 175-60l95 49c21 11 45-10 36-32l-47-112c22-39 34-84 34-133"
+    fill="none"
+    stroke="#fff5da"
+    stroke-width="108"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#innerSoft)"
+  />
+  <g fill="#fff8e9" filter="url(#innerSoft)">
+    <rect x="365" y="474" width="36" height="64" rx="18"/>
+    <rect x="438" y="430" width="42" height="132" rx="21"/>
+    <rect x="514" y="380" width="42" height="220" rx="21"/>
+    <rect x="592" y="430" width="42" height="132" rx="21"/>
+    <rect x="668" y="474" width="36" height="64" rx="18"/>
+    <circle cx="744" cy="506" r="22"/>
+  </g>
+</svg>
